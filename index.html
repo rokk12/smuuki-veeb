@@ -333,7 +333,10 @@ body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
 .member .bio:empty { display: none; }
 .after { margin-top: 36px; color: var(--muted); }
 .after a { color: var(--text); font-weight: 600; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.about { font-size: 1.125rem; line-height: 1.5; margin-bottom: 40px; }
+.about { font-size: 1.125rem; line-height: 1.6; margin-bottom: 56px; }
+.about p { max-width: 62ch; }
+.about p + p { margin-top: 1em; }
+.about .about-end { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--blue); margin-top: 1.2em; }
 
 /* Footer */
 footer { background: var(--blue-block); color: var(--on-blue); padding: 52px 0 36px; }
@@ -497,8 +500,12 @@ html { background: var(--bg); }
   <!-- MEIST -->
   <section class="view" data-view="meist">
     <div class="wrap page">
-      <h2>Meist</h2>
-      <p class="about">Smuuki on õpilasfirma. Meid on neli. Mõtleme retsepti välja, segame pulbri kokku ja müüme selle ise.</p>
+      <h2>Absurdist teostuseni</h2>
+      <div class="about">
+        <p>Smuuki lugu algas 2026.&nbsp;aasta alguses, kui Miia, Hanna ja Krete vestlesid ühes Tartu kohvikus ning jõudsid järeldusele, et nad tahavad koos saavutada midagi: luua õpilasfirma. Mõte oli väga algeline, kuid juba toona lendles nende fantaasia ning ideed aina põrkusid. Tüdrukud, pool naljatades, jõudsid kokkuleppele, et debüüttooteks saab söödav raseerija.</p>
+        <p>Just selle ideega läksid nad oma ridadesse kutsuma paralleelklassi Rogerit. Roger, olles pahviks löödud, algul kahtles. Kuid teades, et see on erakordne võimalus luua midagi innovaatilist ohutus keskkonnas, oli ta nõus. Raseerija jäi siiski ainult ideeks ega jõudnud teostamiseni. Selle asemel tuli smuutikuubik, millest arenes 2026.&nbsp;aasta suveks pulber, mis muudab vee smuutiks.</p>
+        <p class="about-end">Nii sündiski Smuuki.</p>
+      </div>
       <!-- Iga liikme kirjeldus käib <p class="bio"> sisse. -->
       <ul class="team">
         <li class="member">
