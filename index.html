@@ -46,7 +46,6 @@
      and the cream the logo file is drawn on. */
   /* Flavour tints: each fruit's colour fading into strawberry. Used only
      on the two flavour blocks, kept pale so they stay background. */
-  --mango: #FFD89E;
   --banana: #FFEEA8;
   --berry: #FFCFC2;
   --on-accent: #2B1511;
@@ -67,7 +66,6 @@
   --blue-block: #006658;
   --on-blue: #FFF3DC;
   --rule: rgba(255, 243, 220, .18);
-  --mango: #4F3212;
   --banana: #4B4017;
   --berry: #50221C;
 }
@@ -211,7 +209,13 @@ body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
 .hero h1 { font-size: clamp(2.4rem, 5vw, 6.5rem); max-width: 16ch; text-wrap: balance; }
 .hero .btn { font-size: clamp(1.05rem, 1.45vw, 1.75rem); padding: .9em 1.7em; border-radius: .7em; }
 .hero-bg, footer { transition: background-color .35s ease; }
-.flavour-mango { background: linear-gradient(120deg, var(--mango) 0%, var(--mango) 45%, var(--berry) 100%); }
+/* Banaani-maasika-mustsõstra: tume lilla gradient (mustsõstar), mõlemas teemas sama.
+   Tumedal taustal hele tekst. */
+.flavour-currant {
+  background: linear-gradient(120deg, #2A0E3D 0%, #45175A 45%, #7A2D6E 100%);
+  color: #FFF3DC;
+}
+.product.flavour-currant p.price { color: #F4C6EC; }
 .flavour-banana { background: linear-gradient(120deg, var(--banana) 0%, var(--banana) 45%, var(--berry) 100%); }
 
 /* Rows: products, steps, team */
@@ -449,11 +453,11 @@ html { background: var(--bg); }
     <div class="wrap page">
       <h2>Tooted</h2>
       <div class="products">
-        <article class="product flavour-mango">
-          <h3>Mango-maasika</h3>
+        <article class="product flavour-currant">
+          <h3>Banaani-maasika-mustsõstra</h3>
           <div>
             <p class="price">38 g · 3,20 €</p>
-            <p class="small">Koostisosad: mangopulber, maasikapulber, kookospiimapulber, ksantaankumm (E415).</p>
+            <p class="small">Koostisosad: banaanipulber, maasikapulber, mustsõstrapulber, kookospiimapulber, ksantaankumm (E415).</p>
           </div>
         </article>
         <article class="product flavour-banana">
