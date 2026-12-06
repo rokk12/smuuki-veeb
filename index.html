@@ -559,11 +559,12 @@ html { background: var(--bg); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .thanks { max-width: 620px; }
 .thanks[hidden] { display: none; }
+.thanks:focus { outline: none; }
 .thanks h3 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
 .thanks p { margin-top: 16px; font-size: 1.1rem; max-width: 52ch; }
 .thanks .arrow { margin-top: 32px; }
 .sum {
-  display: inline-flex; flex-direction: column; gap: 4px;
+  display: flex; flex-direction: column; gap: 4px; width: fit-content;
   margin-top: 28px; padding: 20px 26px;
   background: var(--panel); border-left: 6px solid var(--blue); border-radius: 0 12px 12px 0;
   transition: background-color .35s ease;
