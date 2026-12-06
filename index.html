@@ -504,7 +504,6 @@ html { background: var(--bg); }
 .choice:has(input:checked) { border-color: var(--blue); background: var(--panel); }
 .choice input, .consent input { accent-color: var(--blue); width: 20px; height: 20px; margin: 2px 0 0; }
 .choice b { display: block; font-weight: 700; line-height: 1.3; }
-.choices.pay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sub-fields { margin-top: 16px; padding: 18px; border-left: 4px solid var(--blue); background: var(--panel); border-radius: 0 12px 12px 0; }
 .sub-fields[hidden] { display: none; }
 .field { display: flex; flex-direction: column; gap: 6px; }
@@ -548,7 +547,7 @@ html { background: var(--bg); }
 .thanks .arrow { margin-top: 28px; }
 @media (max-width: 820px) {
   .order { gap: 38px; }
-  .two, .choices.pay { grid-template-columns: 1fr; }
+  .two { grid-template-columns: 1fr; }
   .qty li { gap: 14px; }
 }
 /* Viis menüüpunkti mahuvad ka väikesel telefonil ühele reale. */
@@ -657,7 +656,6 @@ html { background: var(--bg); }
           <legend>Kuidas tellimuse kätte saad?</legend>
           <div class="choices" id="pickup">
             <div id="pickup-fairs"></div>
-            <label class="choice"><input type="radio" name="pickup" value="Järgmisel laadal (kuupäev selgub)"><span><b>Järgmisel laadal</b><span class="meta">Kuupäev pole veel teada. Anname sulle teada, kui see selgub.</span></span></label>
             <label class="choice"><input type="radio" name="pickup" value="Kohaletoomine Tartus"><span><b>Toome kohale</b><span class="meta">Tartu linna piires, tasuta</span></span></label>
           </div>
           <div class="sub-fields" id="delivery" hidden>
@@ -665,20 +663,7 @@ html { background: var(--bg); }
               <label for="address">Aadress Tartus</label>
               <input type="text" id="address" name="address" autocomplete="street-address">
             </div>
-            <div class="field">
-              <label for="when">Millal sulle sobib? <span class="opt">(valikuline)</span></label>
-              <input type="text" id="when" name="when" placeholder="nt tööpäeviti pärast kella 16">
-            </div>
           </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Kuidas maksad?</legend>
-          <div class="choices pay" id="pay">
-            <label class="choice"><input type="radio" name="pay" value="Sularahas"><span><b>Sularahas</b></span></label>
-            <label class="choice"><input type="radio" name="pay" value="Ülekandega"><span><b>Ülekandega</b></span></label>
-          </div>
-          <p class="hint">Maksad kättesaamisel, ette maksma ei pea.</p>
         </fieldset>
 
         <fieldset>
@@ -697,7 +682,7 @@ html { background: var(--bg); }
               <input type="email" id="email" name="email" autocomplete="email">
             </div>
           </div>
-          <p class="hint">Telefon või e-post, vähemalt üks. Selle kaudu kinnitame tellimuse.</p>
+          <p class="hint">Telefon või e-post, vähemalt üks. Selle kaudu võtame Teiega ühendust.</p>
           <div class="field" style="margin-top:20px">
             <label for="notes">Märkused <span class="opt">(valikuline)</span></label>
             <textarea id="notes" name="notes"></textarea>
@@ -971,8 +956,6 @@ html { background: var(--bg); }
     total: '',     // Summa
     pickup: '',    // Kättesaamine
     address: '',   // Aadress
-    when: '',      // Sobiv aeg
-    pay: '',       // Makseviis
     name: '',      // Nimi
     phone: '',     // Telefon
     email: '',     // E-post
@@ -1000,26 +983,30 @@ html { background: var(--bg); }
   function updateTotal() {
     totalOut.textContent = money.format((count('currant') + count('pineapple')) * PRICE);
   }
-  /* Laatade valikud tulevad samast kalendrist mis Laadad leht. */
+  /* "Järgmisel laadal": esimene laat samast kalendrist mis Laadad leht, mis pole veel alanud
+     (laada ajal on see juba järgmine laat). Kui kalendris uut laata pole, kuupäev selgub hiljem. */
   function fillPickup(coming) {
-    var keep = picked('pickup');
+    var wasNext = picked('pickup').indexOf('Järgmisel laadal') === 0;
+    var next = coming.filter(function (f) { return f.first > today; })[0];
+    var label = el('label', 'choice');
+    var input = document.createElement('input');
+    var text = el('span');
+    input.type = 'radio';
+    input.name = 'pickup';
+    input.checked = wasNext;
+    if (next) {
+      input.value = 'Järgmisel laadal: ' + next.name + ', ' + whenText(next);
+      text.appendChild(el('b', '', 'Järgmisel laadal: ' + next.name));
+      text.appendChild(el('span', 'meta', whenText(next)));
+    } else {
+      input.value = 'Järgmisel laadal (kuupäev selgub)';
+      text.appendChild(el('b', '', 'Järgmisel laadal'));
+      text.appendChild(el('span', 'meta', 'Kuupäev pole veel teada. Anname teada, kui see selgub.'));
+    }
+    label.appendChild(input);
+    label.appendChild(text);
     pickupFairs.textContent = '';
-    coming.forEach(function (f) {
-      var when = whenText(f);
-      var label = el('label', 'choice');
-      var input = document.createElement('input');
-      var text = el('span');
-      input.type = 'radio';
-      input.name = 'pickup';
-      input.value = 'Laadal: ' + f.name + ', ' + when;
-      text.appendChild(el('b', '', 'Laadal: ' + f.name));
-      text.appendChild(el('span', 'meta', when + (f.place ? ' · ' + f.place : '')));
-      label.appendChild(input);
-      label.appendChild(text);
-      pickupFairs.appendChild(label);
-    });
-    if (keep) order.querySelectorAll('input[name="pickup"]').forEach(function (r) { if (r.value === keep) r.checked = true; });
-    delivery.hidden = picked('pickup') !== TARTU;
+    pickupFairs.appendChild(label);
   }
 
   order.addEventListener('click', function (e) {
@@ -1044,7 +1031,6 @@ html { background: var(--bg); }
       delivery.hidden = picked('pickup') !== TARTU;
       document.getElementById('pickup').removeAttribute('aria-invalid');
     }
-    if (e.target.name === 'pay') document.getElementById('pay').removeAttribute('aria-invalid');
     errorBox.textContent = '';
   });
 
@@ -1064,7 +1050,6 @@ html { background: var(--bg); }
       return fail('Vali vähemalt üks pakk.', document.querySelector('#qty .stepper'));
     if (!picked('pickup')) return fail('Vali, kuidas tellimuse kätte saad.', document.getElementById('pickup'));
     if (picked('pickup') === TARTU && !f.address.value.trim()) return fail('Kirjuta aadress, kuhu tellimuse toome.', f.address);
-    if (!picked('pay')) return fail('Vali, kuidas maksad.', document.getElementById('pay'));
     if (!f.name.value.trim()) return fail('Kirjuta oma nimi.', f.name);
     if (!f.phone.value.trim() && !f.email.value.trim()) return fail('Lisa telefon või e-post, et saaksime tellimuse kinnitada.', f.phone);
     if (f.phone.value.trim() && !/^[+\d][\d\s-]{5,}$/.test(f.phone.value.trim())) return fail('Telefoninumber ei tundu õige.', f.phone);
@@ -1099,8 +1084,6 @@ html { background: var(--bg); }
       total: totalOut.textContent,
       pickup: picked('pickup'),
       address: picked('pickup') === TARTU ? f.address.value.trim() : '',
-      when: picked('pickup') === TARTU ? f.when.value.trim() : '',
-      pay: picked('pay'),
       name: f.name.value.trim(),
       phone: f.phone.value.trim(),
       email: f.email.value.trim(),
