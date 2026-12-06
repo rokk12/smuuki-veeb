@@ -1103,10 +1103,12 @@ html { background: var(--bg); }
   });
   updateTotal();
 
-  /* Saved copy of the calendar as it was on 16.11.2026. */
+  /* Saved copy of the calendar as it was on 6.12.2026. */
   var savedFairs = [
-    { name: 'Õpilasfirmade laat Tartu Kaubamajas', place: 'Tartu Kaubamaja, Riia tn 1, Tartu',
-      first: new Date(2026, 11, 11), last: new Date(2026, 11, 12), time: '' }
+    { name: 'Õpilasfirmade laat Tartu Kaubamajas', place: 'Tartu Kaubamaja',
+      first: new Date(2026, 11, 11), last: new Date(2026, 11, 11), time: '' },
+    { name: 'Lõuna-Eesti õpilasfirmade laat Võrus', place: 'Kagukeskus',
+      first: new Date(2027, 2, 6), last: new Date(2027, 2, 6), time: '' }
   ];
   showFairs(savedFairs);
   if (API_KEY && window.fetch) {
