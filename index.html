@@ -682,7 +682,7 @@ html { background: var(--bg); }
               <input type="email" id="email" name="email" autocomplete="email">
             </div>
           </div>
-          <p class="hint">Telefon või e-post, vähemalt üks. Selle kaudu võtame Teiega ühendust.</p>
+          <p class="hint">Telefon või e-post, vähemalt üks. Selle kaudu võtame sinuga ühendust.</p>
           <div class="field" style="margin-top:20px">
             <label for="notes">Märkused <span class="opt">(valikuline)</span></label>
             <textarea id="notes" name="notes"></textarea>
@@ -691,9 +691,9 @@ html { background: var(--bg); }
         </fieldset>
 
         <ul class="rules">
-          <li>Tellimus kehtib siis, kui oleme selle sulle sõnumiga kinnitanud.</li>
+          <li>Tellimus kehtib siis, kui oleme sinuga ühendust võtnud.</li>
           <li>Ühe maitse kohta saab broneerida kuni 5 pakki.</li>
-          <li>Laadale broneeritud pakke hoiame sinu jaoks laada lõpuni.</li>
+          <li>Laadale broneeritud tellimust hoiame sinu jaoks kuni kaks tundi pärast laada algust. Kui sa selleks ajaks järele ei tule, läheb see müüki.</li>
         </ul>
 
         <label class="consent"><input type="checkbox" name="consent" id="consent"><span>Nõustun, et Smuuki kasutab minu andmeid ainult selle tellimuse täitmiseks ja kustutab need pärast tellimuse üleandmist.</span></label>
@@ -1061,7 +1061,7 @@ html { background: var(--bg); }
     var f = order.elements;
     var contact = f.phone.value.trim() || f.email.value.trim();
     document.getElementById('thanks-text').textContent =
-      f.name.value.trim().split(/\s+/)[0] + ', kinnitame su tellimuse peagi (' + contact + '). ' +
+      f.name.value.trim().split(/\s+/)[0] + ', võtame sinuga peagi ühendust (' + contact + '). ' +
       'Kokku ' + totalOut.textContent + ', maksad kättesaamisel.';
     order.hidden = true;
     thanks.hidden = false;
