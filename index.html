@@ -491,7 +491,7 @@ html { background: var(--bg); }
 #pickup-fairs { display: contents; }
 .choice {
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-columns: 22px minmax(0, 1fr);
   gap: 14px;
   align-items: start;
   padding: 16px 18px;
@@ -502,7 +502,24 @@ html { background: var(--bg); }
 }
 .choice:hover { border-color: var(--blue); }
 .choice:has(input:checked) { border-color: var(--blue); background: var(--panel); }
-.choice input, .consent input { accent-color: var(--blue); width: 20px; height: 20px; margin: 2px 0 0; }
+/* Oma kujundusega raadionupud ja linnuke: brauseri omad muutuvad tumeda süsteemiteemaga mustaks. */
+.choice input, .consent input {
+  -webkit-appearance: none; appearance: none;
+  display: grid; place-content: center;
+  width: 22px; height: 22px; margin: 1px 0 0;
+  border: 2px solid var(--muted);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.choice input { border-radius: 50%; }
+.consent input { border-radius: 6px; }
+.choice input::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); transform: scale(0); transition: transform .15s ease; }
+.consent input::before { content: ""; width: 11px; height: 6px; border-left: 3px solid var(--bg); border-bottom: 3px solid var(--bg); transform: translateY(-2px) rotate(-45deg) scale(0); transition: transform .15s ease; }
+.choice input:checked, .consent input:checked { border-color: var(--blue); background: var(--blue); }
+.choice input:checked::before { transform: scale(1); }
+.consent input:checked::before { transform: translateY(-2px) rotate(-45deg) scale(1); }
+.choice:hover input, .consent:hover input { border-color: var(--blue); }
 .choice b { display: block; font-weight: 700; line-height: 1.3; }
 .sub-fields { margin-top: 16px; padding: 18px; border-left: 4px solid var(--blue); background: var(--panel); border-radius: 0 12px 12px 0; }
 .sub-fields[hidden] { display: none; }
@@ -523,7 +540,7 @@ html { background: var(--bg); }
   transition: border-color .2s ease, background-color .35s ease;
 }
 .order textarea { min-height: 96px; resize: vertical; }
-.order input:hover, .order textarea:hover { border-color: var(--muted); }
+.order input[type="text"]:hover, .order input[type="tel"]:hover, .order input[type="email"]:hover, .order textarea:hover { border-color: var(--muted); }
 .order input:focus-visible, .order textarea:focus-visible, .order button:focus-visible, .choice:has(input:focus-visible), .consent:has(input:focus-visible) {
   outline: 3px solid var(--blue); outline-offset: 2px;
 }
@@ -533,7 +550,7 @@ html { background: var(--bg); }
 .rules { list-style: none; margin: 0; padding: 18px 20px; background: var(--panel); border-radius: 12px; font-size: .95rem; display: grid; gap: 6px; transition: background-color .35s ease; }
 .rules li { padding-left: 18px; position: relative; }
 .rules li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 3px; background: var(--blue); }
-.consent { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; font-size: .95rem; cursor: pointer; border-radius: 6px; }
+.consent { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; font-size: .95rem; cursor: pointer; border-radius: 6px; }
 .send-row { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .order-error { border-left: 4px solid var(--red); background: var(--panel); padding: 10px 14px; font-weight: 600; border-radius: 0 8px 8px 0; }
 .order-error:empty { display: none; }
@@ -565,7 +582,7 @@ html { background: var(--bg); }
   .bar nav a { font-size: .7rem; letter-spacing: .02em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .choice, .stepper button, .order input, .order textarea, .rules { transition: none; }
+  .choice, .stepper button, .order input, .order textarea, .rules, .choice input::before, .consent input::before { transition: none; }
 }
 </style>
 </head>
