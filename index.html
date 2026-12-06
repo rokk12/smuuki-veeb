@@ -901,7 +901,9 @@ html { background: var(--bg); }
       time = fmtTime.format(a) + (b > a ? ' kuni ' + fmtTime.format(b) : '');
     }
     if (last < first) last = first;
-    return { name: ev.summary || 'Laat', place: ev.location || '', first: first, last: last, time: time };
+    /* end: täpne lõpuhetk (terve päeva laadal järgmise päeva südaöö), et "Järgmisel laadal" vahetuks laada lõppedes. */
+    var end = ev.start.date ? addDays(last, 1) : new Date(ev.end && ev.end.dateTime ? ev.end.dateTime : ev.start.dateTime);
+    return { name: ev.summary || 'Laat', place: ev.location || '', first: first, last: last, time: time, end: end };
   }
   function whenText(f) {
     var many = f.last > f.first;
@@ -983,11 +985,12 @@ html { background: var(--bg); }
   function updateTotal() {
     totalOut.textContent = money.format((count('currant') + count('pineapple')) * PRICE);
   }
-  /* "Järgmisel laadal": esimene laat samast kalendrist mis Laadad leht, mis pole veel alanud
-     (laada ajal on see juba järgmine laat). Kui kalendris uut laata pole, kuupäev selgub hiljem. */
+  /* "Järgmisel laadal": esimene laat samast kalendrist mis Laadad leht, mis pole veel lõppenud.
+     Kui laat lõpeb, tuleb järgmine automaatselt asemele. Kui kalendris uut laata pole, kuupäev selgub hiljem. */
   function fillPickup(coming) {
     var wasNext = picked('pickup').indexOf('Järgmisel laadal') === 0;
-    var next = coming.filter(function (f) { return f.first > today; })[0];
+    var now = new Date();
+    var next = coming.filter(function (f) { return (f.end || addDays(f.last, 1)) > now; })[0];
     var label = el('label', 'choice');
     var input = document.createElement('input');
     var text = el('span');
