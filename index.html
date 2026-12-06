@@ -544,7 +544,16 @@ html { background: var(--bg); }
 .thanks[hidden] { display: none; }
 .thanks h3 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
 .thanks p { margin-top: 16px; font-size: 1.1rem; max-width: 52ch; }
-.thanks .arrow { margin-top: 28px; }
+.thanks .arrow { margin-top: 32px; }
+.sum {
+  display: inline-flex; flex-direction: column; gap: 4px;
+  margin-top: 28px; padding: 20px 26px;
+  background: var(--panel); border-left: 6px solid var(--blue); border-radius: 0 12px 12px 0;
+  transition: background-color .35s ease;
+}
+.sum-label { font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sum-value { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 4vw, 2.8rem); line-height: 1; letter-spacing: -0.03em; color: var(--blue); font-variant-numeric: tabular-nums; }
+.sum-note { font-weight: 700; font-size: 1.05rem; margin-top: 6px; }
 @media (max-width: 820px) {
   .order { gap: 38px; }
   .two { grid-template-columns: 1fr; }
@@ -705,9 +714,14 @@ html { background: var(--bg); }
       </form>
 
       <div class="thanks" id="thanks" hidden tabindex="-1">
-        <h3>Aitäh, tellimus on meil kirjas!</h3>
+        <h3>Aitäh, sinu tellimus jõudis meieni.</h3>
         <p id="thanks-text"></p>
-        <a class="arrow" href="#tooted">Tagasi toodete juurde</a>
+        <div class="sum">
+          <span class="sum-label">Kokku</span>
+          <span class="sum-value" id="thanks-total"></span>
+          <span class="sum-note">Maksad kättesaamisel</span>
+        </div>
+        <a class="arrow" href="#avaleht">Tagasi avalehele</a>
       </div>
     </div>
   </section>
@@ -1059,15 +1073,23 @@ html { background: var(--bg); }
   }
   function done() {
     var f = order.elements;
-    var contact = f.phone.value.trim() || f.email.value.trim();
     document.getElementById('thanks-text').textContent =
-      f.name.value.trim().split(/\s+/)[0] + ', võtame sinuga peagi ühendust (' + contact + '). ' +
-      'Kokku ' + totalOut.textContent + ', maksad kättesaamisel.';
+      f.name.value.trim().split(/\s+/)[0] + ', võtame sinuga peagi ühendust.';
+    document.getElementById('thanks-total').textContent = totalOut.textContent;
     order.hidden = true;
     thanks.hidden = false;
     thanks.focus();
     window.scrollTo(0, 0);
   }
+  /* Kui tänuteatelt lahkutakse, on vorm järgmisel korral jälle tühi. */
+  window.addEventListener('hashchange', function () {
+    if (thanks.hidden || location.hash === '#telli') return;
+    order.reset();
+    order.hidden = false;
+    thanks.hidden = true;
+    delivery.hidden = true;
+    updateTotal();
+  });
   order.addEventListener('submit', function (e) {
     e.preventDefault();
     errorBox.textContent = '';
