@@ -200,8 +200,6 @@ body[data-view="avaleht"] .bar {
   color: #FFF9E6;
   background: transparent;
   border-bottom: 0;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 body[data-view="avaleht"] .theme-btn { color: #FFF9E6; }
 body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
@@ -211,10 +209,13 @@ body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
 .hero-bg, footer { transition: background-color .35s ease; }
 /* Tiimipilt (8.12.2026) on püstformaadis ja ülaosas on tühi hall taust: tekst läheb sinna,
    inimesed jäävad alla nähtavaks. Loor on soe tumepruun (mitte sinine), et oranž toon säiliks. */
-.hero { align-items: end; }
+.hero { align-items: center; }
 .hero-bg img { object-position: 50% 58%; }
+/* Tekst on pildi keskel: selle taga pehme tume laik, et see oleks nägude peal loetav. */
 .hero-bg::after, :root[data-mode="dark"] .hero-bg::after {
-  background: linear-gradient(to bottom, rgba(26, 18, 12, .55) 0%, rgba(26, 18, 12, .3) 14%, rgba(26, 18, 12, 0) 30%, rgba(26, 18, 12, .45) 55%, rgba(26, 18, 12, .82) 78%, rgba(26, 18, 12, .88) 100%);
+  background:
+    radial-gradient(ellipse 50% 30% at 50% 58%, rgba(26, 18, 12, .68) 0%, rgba(26, 18, 12, .5) 55%, rgba(26, 18, 12, 0) 100%),
+    linear-gradient(to bottom, rgba(26, 18, 12, .55) 0%, rgba(26, 18, 12, .3) 14%, rgba(26, 18, 12, .1) 30%, rgba(26, 18, 12, .1) 80%, rgba(26, 18, 12, .35) 100%);
 }
 @media (max-width: 820px) {
   /* Mobiilis on hall ala liiga madal: tekst läheb alla, tumedama ülemineku peale. */
