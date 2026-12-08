@@ -923,7 +923,7 @@ html { background: var(--bg); }
   }
   /* One calendar event -> { name, place, first, last, time } with whole days. */
   function toFair(ev) {
-    var first, last, time = '';
+    var first, last, time = '', start = null, end = null;
     if (ev.start.date) {
       first = localDay(ev.start.date);
       last = addDays(localDay(ev.end && ev.end.date ? ev.end.date : ev.start.date), -1);
@@ -933,9 +933,11 @@ html { background: var(--bg); }
       first = dayOnly(a);
       last = dayOnly(b);
       time = fmtTime.format(a) + (b > a ? ' kuni ' + fmtTime.format(b) : '');
+      start = a;
+      end = b;
     }
     if (last < first) last = first;
-    return { name: ev.summary || 'Laat', place: ev.location || '', first: first, last: last, time: time };
+    return { name: ev.summary || 'Laat', place: ev.location || '', first: first, last: last, time: time, start: start, end: end };
   }
   function whenText(f) {
     var many = f.last > f.first;
@@ -995,7 +997,7 @@ html { background: var(--bg); }
     email: 'entry.147437158',      // E-post
     notes: 'entry.59892166'        // Märkused
   };
-  var PRICE = 3.5, MAX = 5, TARTU = 'Kohaletoomine Tartus';
+  var PRICE = 3.5, MAX = 5, HOLD_HOURS = 2, TARTU = 'Kohaletoomine Tartus';
 
   var order = document.getElementById('order');
   var pickupFairs = document.getElementById('pickup-fairs');
@@ -1031,7 +1033,14 @@ html { background: var(--bg); }
     if (next) {
       input.value = 'Järgmisel laadal: ' + next.name + ', ' + whenText(next);
       text.appendChild(el('b', '', 'Järgmisel laadal: ' + next.name));
-      text.appendChild(el('span', 'meta', whenText(next)));
+      /* Broneeringut hoiame kuni 2 h pärast laada algust, seega näitame seda aega, mitte kogu laada aega. */
+      var day = fmtDay.format(next.first) + ', ' + fmtWd.format(next.first);
+      if (next.start) {
+        var until = new Date(next.start.getTime() + HOLD_HOURS * 3600000);
+        if (next.end > next.start && next.end < until) until = next.end;
+        day += ' · broneering kehtib kl ' + fmtTime.format(next.start) + '–' + fmtTime.format(until);
+      }
+      text.appendChild(el('span', 'meta', day));
     } else {
       input.value = 'Järgmisel laadal (kuupäev selgub)';
       text.appendChild(el('b', '', 'Järgmisel laadal'));
