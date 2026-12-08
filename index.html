@@ -650,7 +650,7 @@ html { background: var(--bg); }
     <div class="wrap page">
       <div class="head-split">
         <h2>Eeltellimus</h2>
-        <p id="order-intro">Broneeri Smuuki smuutipulber ette ja maksa alles siis, kui selle kätte saad. Kui laadal saavad tooted otsa, täida see vorm ja me teeme sinu tellimuse järgmiseks laadaks valmis või toome selle Tartu linna piires koju.</p>
+        <p id="order-intro">Broneeri Smuuki smuutipulber ette ja maksa alles siis, kui selle kätte saad. Kui laadal saavad tooted otsa, täida see vorm ja me teeme sinu tellimuse järgmiseks laadaks valmis.</p>
       </div>
 
       <form class="order" id="order" novalidate>
@@ -683,7 +683,9 @@ html { background: var(--bg); }
           <legend>Kuidas tellimuse kätte saad?</legend>
           <div class="choices" id="pickup">
             <div id="pickup-fairs"></div>
+            <!-- Kohaletoomine on ajutiselt välja lülitatud (8.12.2026): toodet pole laadade vahel üle. Tagasi lülitamiseks eemalda see kommentaar.
             <label class="choice"><input type="radio" name="pickup" value="Kohaletoomine Tartus"><span><b>Toome kohale</b><span class="meta">Tartu linna piires, tasuta</span></span></label>
+            -->
           </div>
           <div class="sub-fields" id="delivery" hidden>
             <div class="field">
@@ -1018,14 +1020,14 @@ html { background: var(--bg); }
   /* "Järgmisel laadal": esimene laat samast kalendrist mis Laadad leht, mis pole veel alanud
      (laada ajal on see juba järgmine laat). Kui kalendris uut laata pole, kuupäev selgub hiljem. */
   function fillPickup(coming) {
-    var wasNext = picked('pickup').indexOf('Järgmisel laadal') === 0;
     var next = coming.filter(function (f) { return f.first > today; })[0];
     var label = el('label', 'choice');
     var input = document.createElement('input');
     var text = el('span');
     input.type = 'radio';
     input.name = 'pickup';
-    input.checked = wasNext;
+    /* Kohaletoomine on välja lülitatud, seega on laat ainus valik ja see on kohe valitud. */
+    input.checked = input.defaultChecked = true;
     if (next) {
       input.value = 'Järgmisel laadal: ' + next.name + ', ' + whenText(next);
       text.appendChild(el('b', '', 'Järgmisel laadal: ' + next.name));
