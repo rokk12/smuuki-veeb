@@ -1038,7 +1038,7 @@ html { background: var(--bg); }
       if (next.start) {
         var until = new Date(next.start.getTime() + HOLD_HOURS * 3600000);
         if (next.end > next.start && next.end < until) until = next.end;
-        day += ' · broneering kehtib kl ' + fmtTime.format(next.start) + '–' + fmtTime.format(until);
+        day += ' · broneering kehtib kl ' + fmtTime.format(next.start) + ' kuni ' + fmtTime.format(until);
       }
       text.appendChild(el('span', 'meta', day));
     } else {
