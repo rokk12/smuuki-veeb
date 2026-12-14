@@ -267,6 +267,45 @@ body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
 .product.flavour-pineapple::after {
   background: linear-gradient(120deg, rgba(52, 34, 0, .9) 0%, rgba(72, 48, 0, .84) 50%, rgba(84, 58, 2, .8) 100%);
 }
+.product { cursor: pointer; }
+.product .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px; }
+.product .actions .add { margin-top: 0; }
+.product .more {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 0; border: 0; background: none; color: inherit;
+  font: 700 .95rem/1.2 var(--body); cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+}
+.product .more::after {
+  content: ""; width: 7px; height: 7px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .25s ease;
+}
+.product .more[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+.product .more:focus-visible { outline: 3px solid #FFF3DC; outline-offset: 3px; }
+.product .info {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 12px 48px;
+  margin-top: 14px; padding-top: 22px;
+  border-top: 1px solid rgba(255, 243, 220, .35);
+  cursor: auto;
+}
+.product .info[hidden] { display: none; }
+.product .info:not([hidden]) { animation: infoIn .35s cubic-bezier(.2,.7,.2,1); }
+@keyframes infoIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.product h4 { margin: 0 0 6px; font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+.product .info p { font-size: .95rem; max-width: 46ch; }
+.product .info p + h4 { margin-top: 18px; }
+.nutri { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.nutri th, .nutri td { padding: 6px 0; text-align: right; border-bottom: 1px solid rgba(255, 243, 220, .22); }
+.nutri th:first-child, .nutri td:first-child { text-align: left; }
+.nutri td + td, .nutri th + th { white-space: pre; padding-left: 16px; width: 1%; }
+.nutri thead th { font-weight: 700; }
+.nutri td.sub { padding-left: 14px; opacity: .85; }
+.nutri:not(.ready) { display: none; }
+.nutri.ready + .nutri-wait { display: none; }
+.nutri-wait { opacity: .85; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .product .add {
   display: inline-block;
   margin-top: 16px;
@@ -466,6 +505,7 @@ html { background: var(--bg); }
   .page h2 { margin-bottom: 30px; }
   .product, .fair { grid-template-columns: 1fr; }
   .product { padding: 22px 20px; }
+  .product .info { grid-template-columns: 1fr; gap: 20px; }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
   .claims { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
   .tiles { grid-template-columns: 1fr; }
@@ -479,7 +519,8 @@ html { background: var(--bg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .leaf { transition: none; }
-  body, .hero-bg, footer, .bar nav a::after, .rows > li, .rows > article, .btn, .arrow, .contact a, .product .add { transition: none; }
+  body, .hero-bg, footer, .bar nav a::after, .rows > li, .rows > article, .btn, .arrow, .contact a, .product .add, .product .more::after { transition: none; }
+  .product .info:not([hidden]) { animation: none; }
   .play .w > span, .play [data-rise], .play .hero-bg { animation: none; }
 }
 .head-split { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; margin-bottom: 40px; }
@@ -685,16 +726,52 @@ html { background: var(--bg); }
           <h3>Mustsõstra-banaani-maasika</h3>
           <div>
             <p class="price">38 g · 3,50 €</p>
-            <p class="small">Koostisosad: banaanipulber, kookospiimapulber, mustsõstrapulber, maasikapulber, ksantaankumm (E415).</p>
-            <a class="add" href="#telli" data-order="currant">Lisa tellimusse</a>
+            <div class="actions">
+              <a class="add" href="#telli" data-order="currant">Lisa tellimusse</a>
+              <button class="more" type="button" aria-expanded="false" aria-controls="info-currant">Koostisosad ja toiteväärtus</button>
+            </div>
+          </div>
+          <div class="info" id="info-currant" hidden>
+            <div>
+              <h4>Koostisosad</h4>
+              <p>Banaanipulber, kookospiimapulber, maasikapulber, mustsõstrapulber, ksantaankumm (E415).</p>
+              <h4>Valmistamine</h4>
+              <p>Üks kotike (38 g) 250 ml vee kohta.</p>
+            </div>
+            <div>
+              <h4>Toiteväärtus</h4>
+              <table class="nutri" data-nutri="currant">
+                <thead><tr><th scope="col"><span class="sr">Toitaine</span></th><th scope="col">100 g</th><th scope="col">38 g</th></tr></thead>
+                <tbody></tbody>
+              </table>
+              <p class="nutri-wait">Toiteväärtuse arvutame peagi valmis.</p>
+            </div>
           </div>
         </article>
         <article class="product flavour-pineapple">
           <h3>Ananassi-banaani-maasika</h3>
           <div>
             <p class="price">38 g · 3,50 €</p>
-            <p class="small">Koostisosad: banaanipulber, kookospiimapulber, ananassipulber, maasikapulber, ksantaankumm (E415).</p>
-            <a class="add" href="#telli" data-order="pineapple">Lisa tellimusse</a>
+            <div class="actions">
+              <a class="add" href="#telli" data-order="pineapple">Lisa tellimusse</a>
+              <button class="more" type="button" aria-expanded="false" aria-controls="info-pineapple">Koostisosad ja toiteväärtus</button>
+            </div>
+          </div>
+          <div class="info" id="info-pineapple" hidden>
+            <div>
+              <h4>Koostisosad</h4>
+              <p>Banaanipulber, kookospiimapulber, maasikapulber, ananassipulber, ksantaankumm (E415).</p>
+              <h4>Valmistamine</h4>
+              <p>Üks kotike (38 g) 250 ml vee kohta.</p>
+            </div>
+            <div>
+              <h4>Toiteväärtus</h4>
+              <table class="nutri" data-nutri="pineapple">
+                <thead><tr><th scope="col"><span class="sr">Toitaine</span></th><th scope="col">100 g</th><th scope="col">38 g</th></tr></thead>
+                <tbody></tbody>
+              </table>
+              <p class="nutri-wait">Toiteväärtuse arvutame peagi valmis.</p>
+            </div>
           </div>
         </article>
       </div>
@@ -1225,6 +1302,54 @@ html { background: var(--bg); }
     var input = order.elements[a.getAttribute('data-order')];
     if (count(input.name) < 1) input.value = 1;
     updateTotal();
+  });
+
+  /* Tootekaart: vajutus kaardile (või nupule) avab koostisosad ja toiteväärtuse.
+     NUTRITION: väärtused 100 g kohta; 38 g veerg arvutatakse. null = veel arvutamata. */
+  var NUTRITION = {
+    /* Rogeri arvutus 14.12.2026 ("Hinnad, tootekogused ja toitumisalane teave"). Järjekord nagu NUTRI_ROWS. */
+    currant:   { kj: 1259, kcal: 297, g: [1.3, 0.1, 63, 50, 5.5, 0.05] },
+    pineapple: { kj: 1303, kcal: 307, g: [0.8, 0,   67, 54, 5.2, 0.04] }
+  };
+  var NUTRI_ROWS = [
+    ['Energia', 'kcal'], ['Rasvad', 'g'], ['millest küllastunud rasvhapped', 'g', 1],
+    ['Süsivesikud', 'g'], ['millest suhkrud', 'g', 1], ['Valgud', 'g'], ['Sool', 'g']
+  ];
+  var SERVING = 38;
+  function grams(x) {
+    return new Intl.NumberFormat('et-EE', { maximumFractionDigits: x > 0 && x < .1 ? 2 : 1 }).format(x) + ' g';
+  }
+  document.querySelectorAll('.nutri').forEach(function (t) {
+    var v = NUTRITION[t.getAttribute('data-nutri')];
+    if (!v) return;
+    var body = t.querySelector('tbody');
+    NUTRI_ROWS.forEach(function (r, i) {
+      var tr = document.createElement('tr');
+      var energy = i === 0;
+      var k = SERVING / 100;
+      var a = energy ? v.kj + ' kJ\n' + v.kcal + ' kcal' : grams(v.g[i - 1]);
+      var b = energy ? Math.round(v.kj * k) + ' kJ\n' + Math.round(v.kcal * k) + ' kcal' : grams(v.g[i - 1] * k);
+      [r[0], a, b].forEach(function (text, j) {
+        var td = el('td', j === 0 && r[2] ? 'sub' : '', text);
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    t.classList.add('ready');
+  });
+  function toggleInfo(card) {
+    var btn = card.querySelector('.more');
+    var info = card.querySelector('.info');
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    info.hidden = !open;
+  }
+  document.querySelectorAll('.product').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, .info')) return;
+      if (window.getSelection && String(window.getSelection())) return;
+      toggleInfo(card);
+    });
   });
 
   /* Saved copy of the calendar as it was on 6.12.2026. */
