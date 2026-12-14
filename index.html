@@ -357,8 +357,7 @@ body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 26px 48px;
 }
-.tile { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 16px; align-items: start; }
-.tile .book { display: inline-block; margin-top: 10px; font-size: .95rem; }
+.tile { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 16px; align-items: center; }
 .leaf {
   background: var(--panel);
   border-radius: 12px;
@@ -705,7 +704,6 @@ html { background: var(--bg); }
         <li>Lisatud suhkruta</li>
         <li>Säilitusaineteta</li>
       </ul>
-      <p class="after">Soovid Smuukit endale ette broneerida? <a href="#telli">Esita eeltellimus</a>.</p>
     </div>
   </section>
 
@@ -1021,7 +1019,6 @@ html { background: var(--bg); }
       .filter(function (f) { return f.last < today; })
       .sort(function (a, b) { return b.first - a.first; });
     fairList.textContent = '';
-    var nextFair = coming.filter(function (f) { return f.first > today; })[0];
     coming.concat(past).forEach(function (f, i) {
       var done = f.last < today;
       var li = el('li', done ? 'tile past' : 'tile');
@@ -1038,11 +1035,6 @@ html { background: var(--bg); }
       text.appendChild(el('span', 'meta when', when));
       if (f.place) text.appendChild(el('span', 'meta place', f.place));
       if (done) text.appendChild(el('span', 'meta', 'Toimunud'));
-      if (f === nextFair) {
-        var book = el('a', 'arrow book', 'Broneeri sellele laadale');
-        book.href = '#telli';
-        text.appendChild(book);
-      }
       li.appendChild(leaf);
       li.appendChild(text);
       fairList.appendChild(li);
