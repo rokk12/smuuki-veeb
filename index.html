@@ -79,6 +79,9 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   font-family: var(--body);
@@ -264,6 +267,21 @@ body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
 .product.flavour-pineapple::after {
   background: linear-gradient(120deg, rgba(52, 34, 0, .9) 0%, rgba(72, 48, 0, .84) 50%, rgba(84, 58, 2, .8) 100%);
 }
+.product .add {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 9px 16px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  color: inherit;
+  font-weight: 700;
+  font-size: .95rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+.product .add:hover { background: #FFF3DC; color: #2B1511; border-color: #FFF3DC; }
+.product .add:focus-visible { outline: 3px solid #FFF3DC; outline-offset: 3px; }
 /* Tumedatel kaartidel koostisosad täisheledusega, et kollase/roosa otsa peal loetav oleks. */
 .flavour-currant p.small, .flavour-pineapple p.small { opacity: 1; }
 
@@ -339,7 +357,8 @@ body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 26px 48px;
 }
-.tile { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 16px; align-items: center; }
+.tile { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 16px; align-items: start; }
+.tile .book { display: inline-block; margin-top: 10px; font-size: .95rem; }
 .leaf {
   background: var(--panel);
   border-radius: 12px;
@@ -456,12 +475,12 @@ html { background: var(--bg); }
   footer { padding: 44px 0 32px; }
   footer .wrap { gap: 30px; }
   .bar nav { gap: 4px 14px; }
-  .bar nav a { font-size: .76rem; letter-spacing: .03em; }
+  .bar nav a { font-size: .76rem; letter-spacing: .03em; padding: 12px 0; }
   .logo-link img { height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .leaf { transition: none; }
-  body, .hero-bg, footer, .bar nav a::after, .rows > li, .rows > article, .btn, .arrow, .contact a { transition: none; }
+  body, .hero-bg, footer, .bar nav a::after, .rows > li, .rows > article, .btn, .arrow, .contact a, .product .add { transition: none; }
   .play .w > span, .play [data-rise], .play .hero-bg { animation: none; }
 }
 .head-split { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; margin-bottom: 40px; }
@@ -596,7 +615,7 @@ html { background: var(--bg); }
 .send-row { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .order-error { border-left: 4px solid var(--red); background: var(--panel); padding: 10px 14px; font-weight: 600; border-radius: 0 8px 8px 0; }
 .order-error:empty { display: none; }
-.order .btn { border: 0; cursor: pointer; font-family: var(--body); }
+.order .btn { border: 0; cursor: pointer; font-family: var(--body); font-size: 1.1rem; padding: 16px 28px; }
 .order .btn:disabled { opacity: .6; cursor: progress; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .thanks { max-width: 620px; }
@@ -618,6 +637,7 @@ html { background: var(--bg); }
   .order { gap: 38px; }
   .two { grid-template-columns: 1fr; }
   .qty li { gap: 14px; }
+  .send-row, .order .btn { width: 100%; }
 }
 /* Viis menüüpunkti mahuvad ka väikesel telefonil ühele reale. */
 @media (max-width: 430px) {
@@ -645,7 +665,7 @@ html { background: var(--bg); }
   </div>
 </header>
 
-<main>
+<main style="flex:1 0 auto">
   <!-- AVALEHT -->
   <section class="view" data-view="avaleht">
     <div class="hero">
@@ -667,6 +687,7 @@ html { background: var(--bg); }
           <div>
             <p class="price">38 g · 3,50 €</p>
             <p class="small">Koostisosad: banaanipulber, kookospiimapulber, mustsõstrapulber, maasikapulber, ksantaankumm (E415).</p>
+            <a class="add" href="#telli" data-order="currant">Lisa tellimusse</a>
           </div>
         </article>
         <article class="product flavour-pineapple">
@@ -674,6 +695,7 @@ html { background: var(--bg); }
           <div>
             <p class="price">38 g · 3,50 €</p>
             <p class="small">Koostisosad: banaanipulber, kookospiimapulber, ananassipulber, maasikapulber, ksantaankumm (E415).</p>
+            <a class="add" href="#telli" data-order="pineapple">Lisa tellimusse</a>
           </div>
         </article>
       </div>
@@ -999,6 +1021,7 @@ html { background: var(--bg); }
       .filter(function (f) { return f.last < today; })
       .sort(function (a, b) { return b.first - a.first; });
     fairList.textContent = '';
+    var nextFair = coming.filter(function (f) { return f.first > today; })[0];
     coming.concat(past).forEach(function (f, i) {
       var done = f.last < today;
       var li = el('li', done ? 'tile past' : 'tile');
@@ -1015,6 +1038,11 @@ html { background: var(--bg); }
       text.appendChild(el('span', 'meta when', when));
       if (f.place) text.appendChild(el('span', 'meta place', f.place));
       if (done) text.appendChild(el('span', 'meta', 'Toimunud'));
+      if (f === nextFair) {
+        var book = el('a', 'arrow book', 'Broneeri sellele laadale');
+        book.href = '#telli';
+        text.appendChild(book);
+      }
       li.appendChild(leaf);
       li.appendChild(text);
       fairList.appendChild(li);
@@ -1197,6 +1225,15 @@ html { background: var(--bg); }
       .then(function () { sendBtn.disabled = false; sendBtn.textContent = 'Saada eeltellimus'; });
   });
   updateTotal();
+
+  /* Tootekaardi "Lisa tellimusse": Telli lehel on selle maitse kogus vähemalt 1. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-order]');
+    if (!a) return;
+    var input = order.elements[a.getAttribute('data-order')];
+    if (count(input.name) < 1) input.value = 1;
+    updateTotal();
+  });
 
   /* Saved copy of the calendar as it was on 6.12.2026. */
   var savedFairs = [
