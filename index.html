@@ -344,7 +344,8 @@ body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
   align-items: center;
   padding: 30px 28px;
 }
-.product h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.product h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.product .kind { margin-top: 8px; font-weight: 600; font-size: 1.02rem; opacity: .9; }
 .product p.small { margin-top: 6px; font-size: .92rem; opacity: .8; }
 .claims {
   list-style: none; margin: 44px 0 0; padding: 0;
@@ -723,7 +724,7 @@ html { background: var(--bg); }
       <h2>Tooted</h2>
       <div class="products">
         <article class="product flavour-currant">
-          <h3>Mustsõstra-banaani-maasika</h3>
+          <div><h3>Must Leopard</h3><p class="kind">Mustsõstra-banaani-maasika</p></div>
           <div>
             <p class="price">38 g · 3,50 €</p>
             <div class="actions">
@@ -749,7 +750,7 @@ html { background: var(--bg); }
           </div>
         </article>
         <article class="product flavour-pineapple">
-          <h3>Ananassi-banaani-maasika</h3>
+          <div><h3>RoTroopika</h3><p class="kind">Ananassi-banaani-maasika</p></div>
           <div>
             <p class="price">38 g · 3,50 €</p>
             <div class="actions">
@@ -798,7 +799,7 @@ html { background: var(--bg); }
           <ul class="qty" id="qty">
             <li>
               <span class="swatch flavour-currant" aria-hidden="true"></span>
-              <div><b id="l-currant">Mustsõstra-banaani-maasika</b><span class="meta">38 g · 3,50 €</span></div>
+              <div><b id="l-currant">Must Leopard</b><span class="meta">Mustsõstra-banaani-maasika · 38 g · 3,50 €</span></div>
               <div class="stepper">
                 <button type="button" data-step="-1" aria-label="Üks pakk vähem">−</button>
                 <input type="number" name="currant" value="0" min="0" max="5" inputmode="numeric" aria-labelledby="l-currant">
@@ -807,7 +808,7 @@ html { background: var(--bg); }
             </li>
             <li>
               <span class="swatch flavour-pineapple" aria-hidden="true"></span>
-              <div><b id="l-pineapple">Ananassi-banaani-maasika</b><span class="meta">38 g · 3,50 €</span></div>
+              <div><b id="l-pineapple">RoTroopika</b><span class="meta">Ananassi-banaani-maasika · 38 g · 3,50 €</span></div>
               <div class="stepper">
                 <button type="button" data-step="-1" aria-label="Üks pakk vähem">−</button>
                 <input type="number" name="pineapple" value="0" min="0" max="5" inputmode="numeric" aria-labelledby="l-pineapple">
