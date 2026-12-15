@@ -457,6 +457,23 @@ body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
 .about p + p { margin-top: 1em; }
 .about .about-end { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; margin-top: 1.2em; }
 
+/* Saavutused (Meist lehe all) */
+.achievements { margin-top: 96px; }
+.awards { list-style: none; margin: 0; padding: 0; }
+.awards li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 8px 40px;
+  align-items: baseline;
+  padding: 26px 0;
+  border-top: 2px solid var(--rule);
+}
+.awards li:last-child { border-bottom: 2px solid var(--rule); }
+.awards time { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.awards b { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.03em; line-height: 1.1; }
+.awards .at { display: block; margin-top: 6px; font-weight: 600; color: var(--muted); }
+.awards .prize { font-weight: 700; font-size: .9rem; color: var(--blue); border: 2px solid var(--blue); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+
 /* Footer */
 footer { background: var(--blue-block); color: var(--on-blue); padding: 52px 0 36px; }
 footer a:focus-visible { outline-color: var(--on-blue); }
@@ -514,6 +531,9 @@ html { background: var(--bg); }
   .product { padding: 22px 20px; }
   .product .info { grid-template-columns: 1fr; gap: 20px; }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
+  .achievements { margin-top: 64px; }
+  .awards li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; }
+  .awards time { grid-column: 1 / -1; }
   .claims { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
   .tiles { grid-template-columns: 1fr; }
   .step { grid-template-columns: 56px minmax(0, 1fr); }
@@ -950,6 +970,17 @@ html { background: var(--bg); }
           <p class="bio"></p>
         </li>
       </ul>
+      <!-- Saavutused: uus auhind = uus <li> (uusim kõige üles). -->
+      <section class="achievements">
+        <h2 class="sub">Saavutused</h2>
+        <ol class="awards">
+          <li>
+            <time datetime="2026-12-11">11.12.2026</time>
+            <div><b>Parim müügistrateegia</b><span class="at">Õpilasfirmade laat Tartu Kaubamajas</span></div>
+            <span class="prize">Peapreemia</span>
+          </li>
+        </ol>
+      </section>
     </div>
   </section>
 </main>
@@ -989,7 +1020,7 @@ html { background: var(--bg); }
     });
   });
   views.forEach(function (v) {
-    v.querySelectorAll('.hero-copy > .btn, .rows > *, .products > *, .team > *, .claims, .after, .about, .order > *').forEach(function (el, i) {
+    v.querySelectorAll('.hero-copy > .btn, .rows > *, .products > *, .team > *, .awards > *, .claims, .after, .about, .order > *').forEach(function (el, i) {
       el.setAttribute('data-rise', '');
       el.style.setProperty('--i', i);
     });
