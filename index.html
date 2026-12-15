@@ -841,7 +841,8 @@ html { background: var(--bg); }
           <p class="total">Kokku <output id="total" aria-live="polite">0,00 €</output></p>
         </fieldset>
 
-        <fieldset>
+        <!-- Kättesaamise valik peidetud (15.12.2026, Rogeri soov: võtame ise ühendust). Järgmise laada nimi läheb ikka taustal Sheetsi. Tagasi: eemalda hidden. -->
+        <fieldset hidden>
           <legend>Kuidas tellimuse kätte saad?</legend>
           <div class="choices" id="pickup">
             <div id="pickup-fairs"></div>
@@ -1264,7 +1265,6 @@ html { background: var(--bg); }
     var f = order.elements;
     if (count('currant') + count('pineapple') === 0)
       return fail('Vali vähemalt üks pakk.', document.querySelector('#qty .stepper'));
-    if (!picked('pickup')) return fail('Vali, kuidas tellimuse kätte saad.', document.getElementById('pickup'));
     if (picked('pickup') === TARTU && !f.address.value.trim()) return fail('Kirjuta aadress, kuhu tellimuse toome.', f.address);
     if (!f.name.value.trim()) return fail('Kirjuta oma nimi.', f.name);
     if (!f.phone.value.trim() && !f.email.value.trim()) return fail('Lisa telefon või e-post, et saaksime tellimuse kinnitada.', f.phone);
