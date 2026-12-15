@@ -458,7 +458,7 @@ body[data-view="avaleht"] .bar nav a::after { background: #FFF9E6; }
 .about .about-end { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; margin-top: 1.2em; }
 
 /* Saavutused (Meist lehe all) */
-.achievements { margin-top: 96px; }
+.achievements { margin-bottom: 72px; }
 .awards { list-style: none; margin: 0; padding: 0; }
 .awards li {
   display: grid;
@@ -531,7 +531,7 @@ html { background: var(--bg); }
   .product { padding: 22px 20px; }
   .product .info { grid-template-columns: 1fr; gap: 20px; }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
-  .achievements { margin-top: 64px; }
+  .achievements { margin-bottom: 56px; }
   .awards li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; }
   .awards time { grid-column: 1 / -1; }
   .claims { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
@@ -943,6 +943,17 @@ html { background: var(--bg); }
         <p>Just selle ideega läksid nad oma ridadesse kutsuma paralleelklassi Rogerit. Roger, olles pahviks löödud, algul kahtles. Kuid teades, et see on erakordne võimalus luua midagi innovaatilist ohutus keskkonnas, oli ta nõus. Raseerija jäi siiski ainult ideeks ega jõudnud teostamiseni. Selle asemel tuli smuutikuubik, millest arenes 2026.&nbsp;aasta suveks pulber, mis muudab vee smuutiks.</p>
         <p class="about-end">Nii sündiski Smuuki.</p>
       </div>
+      <!-- Saavutused: uus auhind = uus <li> (uusim kõige üles). -->
+      <section class="achievements">
+        <h2 class="sub">Saavutused</h2>
+        <ol class="awards">
+          <li>
+            <time datetime="2026-12-11">11.12.2026</time>
+            <div><b>Parim müügistrateegia</b><span class="at">Õpilasfirmade laat Tartu Kaubamajas</span></div>
+            <span class="prize">Peapreemia</span>
+          </li>
+        </ol>
+      </section>
       <!-- Iga liikme kirjeldus käib <p class="bio"> sisse. -->
       <ul class="team">
         <li class="member">
@@ -970,17 +981,6 @@ html { background: var(--bg); }
           <p class="bio"></p>
         </li>
       </ul>
-      <!-- Saavutused: uus auhind = uus <li> (uusim kõige üles). -->
-      <section class="achievements">
-        <h2 class="sub">Saavutused</h2>
-        <ol class="awards">
-          <li>
-            <time datetime="2026-12-11">11.12.2026</time>
-            <div><b>Parim müügistrateegia</b><span class="at">Õpilasfirmade laat Tartu Kaubamajas</span></div>
-            <span class="prize">Peapreemia</span>
-          </li>
-        </ol>
-      </section>
     </div>
   </section>
 </main>
