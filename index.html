@@ -1340,13 +1340,14 @@ html { background: var(--bg); }
   /* Tootekaart: vajutus kaardile (või nupule) avab koostisosad ja toiteväärtuse.
      NUTRITION: väärtused 100 g kohta; 38 g veerg arvutatakse. null = veel arvutamata. */
   var NUTRITION = {
-    /* Rogeri arvutus 14.12.2026 ("Hinnad, tootekogused ja toitumisalane teave"). Järjekord nagu NUTRI_ROWS. */
-    currant:   { kj: 1259, kcal: 297, g: [1.3, 0.1, 63, 50, 5.5, 0.05] },
-    pineapple: { kj: 1303, kcal: 307, g: [0.8, 0,   67, 54, 5.2, 0.04] }
+    /* Rogeri arvutus ("Hinnad, tootekogused ja toitumisalane teave"), grammides 100 g kohta.
+       Puuduv väärtus (nt kiudained ananassil) = seda rida ei näidata. */
+    currant:   { kj: 1259, kcal: 297, fat: 1.3, sat: 0.1, carb: 63, sugar: 50, fibre: 5.2, protein: 5.5, salt: 0.05 },
+    pineapple: { kj: 1303, kcal: 307, fat: 0.8, sat: 0,   carb: 67, sugar: 54,             protein: 5.2, salt: 0.04 }
   };
   var NUTRI_ROWS = [
-    ['Energia', 'kcal'], ['Rasvad', 'g'], ['millest küllastunud rasvhapped', 'g', 1],
-    ['Süsivesikud', 'g'], ['millest suhkrud', 'g', 1], ['Valgud', 'g'], ['Sool', 'g']
+    ['Energia', 'energy'], ['Rasvad', 'fat'], ['millest küllastunud rasvhapped', 'sat', 1],
+    ['Süsivesikud', 'carb'], ['millest suhkrud', 'sugar', 1], ['Kiudained', 'fibre'], ['Valgud', 'protein'], ['Sool', 'salt']
   ];
   var SERVING = 38;
   function grams(x) {
@@ -1359,9 +1360,10 @@ html { background: var(--bg); }
     NUTRI_ROWS.forEach(function (r, i) {
       var tr = document.createElement('tr');
       var energy = i === 0;
+      if (!energy && typeof v[r[1]] !== 'number') return;
       var k = SERVING / 100;
-      var a = energy ? v.kj + ' kJ\n' + v.kcal + ' kcal' : grams(v.g[i - 1]);
-      var b = energy ? Math.round(v.kj * k) + ' kJ\n' + Math.round(v.kcal * k) + ' kcal' : grams(v.g[i - 1] * k);
+      var a = energy ? v.kj + ' kJ\n' + v.kcal + ' kcal' : grams(v[r[1]]);
+      var b = energy ? Math.round(v.kj * k) + ' kJ\n' + Math.round(v.kcal * k) + ' kcal' : grams(v[r[1]] * k);
       [r[0], a, b].forEach(function (text, j) {
         var td = el('td', j === 0 && r[2] ? 'sub' : '', text);
         tr.appendChild(td);
