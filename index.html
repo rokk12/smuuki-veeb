@@ -841,7 +841,7 @@ html { background: var(--bg); }
           <p class="total">Kokku <output id="total" aria-live="polite">0,00 €</output></p>
         </fieldset>
 
-        <!-- Kättesaamise valik peidetud (15.12.2026, Rogeri soov: võtame ise ühendust). Järgmise laada nimi läheb ikka taustal Sheetsi. Tagasi: eemalda hidden. -->
+        <!-- Kättesaamise valik peidetud (15.12.2026, Rogeri soov: võtame ise ühendust). Sheetsi seda ei saadeta. Tagasi: eemalda hidden ja submitis pickup: picked('pickup'). -->
         <fieldset hidden>
           <legend>Kuidas tellimuse kätte saad?</legend>
           <div class="choices" id="pickup">
@@ -1307,7 +1307,7 @@ html { background: var(--bg); }
       currant: String(count('currant')),
       pineapple: String(count('pineapple')),
       total: totalOut.textContent,
-      pickup: picked('pickup'),
+      pickup: '',   // kättesaamise valik peidetud (15.12.2026), Sheetsi ei saadeta
       address: picked('pickup') === TARTU ? f.address.value.trim() : '',
       name: f.name.value.trim(),
       phone: f.phone.value.trim(),
